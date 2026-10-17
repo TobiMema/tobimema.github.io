@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaCheck – App herunterladen</title>
+  <meta name="description" content="Lade MegaCheck kostenlos für Android oder iOS herunter.">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #101014;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 36px;
+      background: linear-gradient(110deg,
+        #ffcf33, #ff6b43, #ff168a, #8b00c9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      color: #cccccc;
+      line-height: 1.6;
+    }
+
+    .button {
+      display: block;
+      padding: 16px 25px;
+      margin: 15px 0;
+      border-radius: 12px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      background: linear-gradient(110deg,
+        #ff9c28, #ff168a, #8500bd);
+    }
+
+    .button:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <h1>MegaCheck</h1>
+    <p>Dein smarter Lebensmittel-Scanner.</p>
+    <p id="status">
+      Du wirst zum passenden App Store weitergeleitet ...
+    </p>
+
+    <a class="button" id="android"
+       href="https://play.google.com/store/apps/details?id=com.mema2790.MegaCheck">
+      Google Play Store
+    </a>
+
+    <a class="button" id="ios"
+       href="https://apps.apple.com/de/app/megacheck/id6767488383">
+      Apple App Store
+    </a>
+  </main>
+
+  <script>
+    const androidURL =
+      "https://play.google.com/store/apps/details?id=com.mema2790.MegaCheck";
+
+    const iosURL =
+      "https://apps.apple.com/de/app/megacheck/id6767488383";
+
+    const ua = navigator.userAgent || "";
+
+    const isAndroid = /Android/i.test(ua);
+
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" &&
+       navigator.maxTouchPoints > 1);
+
+    if (isAndroid) {
+      window.location.replace(androidURL);
+    } else if (isIOS) {
+      window.location.replace(iosURL);
+    } else {
+      document.getElementById("status").textContent =
+        "Wähle deinen App Store:";
+    }
+  </script>
+</body>
+</html>
